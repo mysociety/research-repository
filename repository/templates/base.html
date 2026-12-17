@@ -164,7 +164,14 @@
             </div>
 
         </div>
+      </div>
     </div>
-  </div>
+
+    {% block newsletter-pop-up %}
+      {% if not user.is_authenticated %}
+        {% include "parts/newsletter_pop_up.html" %}
+        <script src="{% static "js/newsletter-pop-up.js" %}"></script>
+      {% endif %}
+    {% endblock %}
   </body>
 </html>
