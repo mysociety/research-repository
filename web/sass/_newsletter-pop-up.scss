@@ -1,0 +1,132 @@
+$newsletter-pop-up-width: 24rem;
+
+.newsletter-pop-up {
+    position: fixed;
+    z-index: 1000;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    border-top: 4px solid $colour_green;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+
+    // Slipe up effect
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+
+    @media (min-width: $mediumish-screen) {
+        left: auto;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        width: $newsletter-pop-up-width;
+        border-top: 0;
+        border-left: 4px solid $colour_green;
+        border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        transform: translateY(calc(100% + 1.5rem));
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    @media print {
+        display: none !important;
+    }
+}
+
+.newsletter-pop-up__inner {
+    position: relative;
+    @include remSize(18px, padding);
+    @include remSize(48px, padding-right);
+
+    @media (min-width: $mediumish-screen) {
+        @include remSize(24px, padding);
+        @include remSize(48px, padding-right);
+    }
+}
+
+.newsletter-pop-up__close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $colour_dark_grey;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        color: $colour_black;
+    }
+
+    &:focus-visible {
+        outline: 3px solid $colour_yellow;
+        outline-offset: -3px;
+        color: $colour_black;
+    }
+}
+
+.newsletter-pop-up__title {
+    @include remSize(21px);
+    line-height: 1.2;
+    margin: 0 0 0.25em;
+}
+
+.newsletter-pop-up__text {
+    @include remSize(16px);
+    color: $colour_dark_grey;
+    margin: 0 0 0.75em;
+}
+
+.newsletter-pop-up__small {
+    @include remSize(14px);
+    margin: 0.5em 0 0;
+
+    a {
+        color: $colour_dark_grey;
+    }
+}
+
+.newsletter-pop-up .mailchimp-signup__inline-inputs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+
+    input[type="email"] {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .button {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+}
+
+.newsletter-pop-up .mailchimp-signup__interests {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.newsletter-pop-up .mailchimp-signup__error {
+    font-weight: bold;
+    color: darken($colour_red, 10%);
+    margin: 0.5em 0 0;
+}
